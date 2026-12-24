@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,27 +8,27 @@
 </head>
 <body>
 <h1>DriveBackup</h1>
-<p>DriveBackup 是一款個人使用的 Android 備份工具：將使用者在手機上指定的資料夾，單向上傳備份到使用者自己的 Google Drive 或 PikPak WebDAV。</p>
-<h2>功能</h2>
+<p>DriveBackup is a personal Android backup tool: it uploads folders you pick on your phone, one-way, to your own Google Drive or PikPak WebDAV.</p>
+<h2>Features</h2>
 <ul>
-<li>可指定多個本機資料夾，各自備份到一個 Drive 資料夾（遞迴含子資料夾）</li>
-<li>備份型同步：本機檔案刪除不會刪除雲端備份</li>
-<li>大檔分塊上傳，中斷後可從中斷處續傳</li>
-<li>檔案已在雲端且內容相同時不重複上傳（以 MD5 判斷）</li>
-<li>PikPak WebDAV 目的地（r13）：登入窗輸入連接點／帳號／密碼／Token（三者同時具備），遠端根資料夾預設 Backup；目的地雙勾選可同時雙備份</li>
-<li>一鍵新增 DCIM（相機照片＋影片）備份組</li>
-<li>僅在 Wi-Fi 環境自動同步（每 15 分鐘）；重開機後自動恢復排程（品牌系統需允許「自啟動」，App 內有直達按鈕）</li>
+<li>Multiple local folders, each backed up to its own Drive folder (recursive, including subfolders)</li>
+<li>Backup semantics: deleting a file on the phone never deletes the cloud copy</li>
+<li>Chunked uploads for large files, resumable after interruption (Google Drive)</li>
+<li>No duplicate uploads when the file already exists in the cloud with identical content (MD5)</li>
+<li>PikPak WebDAV destination (r13): the login dialog takes endpoint / account / password / token (all three credentials required together), remote root prefilled <code>Backup</code>; two destination checkboxes allow dual backup to Google Drive and PikPak at once</li>
+<li>One-tap DCIM entry (camera photos + videos)</li>
+<li>Automatic sync on Wi-Fi only (every 15 minutes); the schedule is restored after reboot (some OEM ROMs require allowing autostart; the app has a shortcut button)</li>
 </ul>
-<h2>目前版本</h2>
-<p>版本：<strong>1.11-r13-fix8</strong>（2026-12-24）</p>
-<p>r13-fix8：WebDAV 加固——連接失敗／5xx 自動重試退避、資料夾誤判雙重判讀、上傳後大小驗證不符整檔重傳、殘留暫存檔整檔重傳並寫同步紀錄（PikPak 上傳續傳實測不支援：Content-Range 回 501、X-Update-Range 假成功；下載 Range 206 支援）。實機驗證通過。</p>
+<h2>Current version</h2>
+<p>Version: <strong>1.11-r13-fix8</strong> (2026-12-24)</p>
+<p>r13-fix8: WebDAV hardening — retry with backoff on connection failures and 5xx, dual folder detection, post-upload size verification with whole-file re-upload on mismatch, and leftover temp files re-uploaded whole with a sync-log entry (PikPak upload resume measured unsupported: Content-Range answered 501, X-Update-Range false success; download Range 206 supported). Verified on device.</p>
 <p>
-下載 APK：<a href="https://github.com/trevor-web-cloud/drivebackup-android/releases/latest">最新版 Release</a><br>
-原始碼：<a href="https://github.com/trevor-web-cloud/drivebackup-android">github.com/trevor-web-cloud/drivebackup-android</a><br>
-版更歷史：<a href="https://github.com/trevor-web-cloud/drivebackup-android/blob/main/CHANGELOG.md">CHANGELOG</a>
+Download APK: <a href="https://github.com/trevor-web-cloud/drivebackup-android/releases/latest">latest Release</a><br>
+Source: <a href="https://github.com/trevor-web-cloud/drivebackup-android">github.com/trevor-web-cloud/drivebackup-android</a><br>
+Changelog: <a href="https://github.com/trevor-web-cloud/drivebackup-android/blob/main/CHANGELOG.md">CHANGELOG</a>
 </p>
-<h2>權限範圍</h2>
-<p>本 App 僅使用 Google Drive API 的 <code>drive.file</code> 權限範圍，只能存取由本 App 自己建立或開啟的檔案，無法讀取您 Drive 中的其他檔案。</p>
-<p><a href="privacy.html">隱私權政策 Privacy Policy</a></p>
+<h2>Permission scope</h2>
+<p>The app uses only the Google Drive API <code>drive.file</code> scope: it can access only files and folders it created or opened itself, not anything else in your Drive.</p>
+<p><a href="privacy.html">Privacy Policy</a></p>
 </body>
 </html>
